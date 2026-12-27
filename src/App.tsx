@@ -15,7 +15,7 @@ import {
 } from './types';
 import { useHistory } from './hooks/useHistory';
 import { exportImage } from './utils/imageProcessing';
-import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, X, Image as ImageIcon } from 'lucide-react';
 
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -374,7 +374,7 @@ function App() {
       </div>
 
       <div className="hidden lg:flex h-[74px] shrink-0 items-center gap-4 border-t border-[#252b30] bg-[#0e1115] px-5">
-        <div className="flex min-w-[165px] items-center gap-2 text-[11px] font-medium text-[#b7c0c5]"><span className="text-[#89949a]"><ImageIconFallback /></span> Recent Projects <span className="text-[#68737a]">⌄</span></div>
+        <div className="flex min-w-[165px] items-center gap-2 text-[11px] font-medium text-[#b7c0c5]"><span className="text-[#89949a]"><ImageIcon size={15} /></span> Recent Projects <span className="text-[#68737a]">⌄</span></div>
         <div className="flex flex-1 items-center gap-3 overflow-hidden">
           {[
             { name: 'Midnight drive', style: 'linear-gradient(145deg,#1b2836,#080b10 65%,#8b1834)' },
