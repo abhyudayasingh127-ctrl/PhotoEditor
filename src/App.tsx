@@ -298,7 +298,7 @@ function App() {
     <div className="h-full flex flex-col bg-surface-900 text-text-primary font-sans pb-16 md:pb-0">
       <TopToolbar canUndo={canUndo} canRedo={canRedo} hasImage={!!imageSrc} isDirty={isDirty}
         onUndo={undo} onRedo={redo} onExport={() => setExportOpen(true)}
-        activeSection={activeSection} onSectionChange={handleSectionChange} />
+        activeSection={activeSection} onSectionChange={handleSectionChange} onShortcutsClick={() => setShortcutsOpen(true)} />
 
       <div className="flex-1 flex overflow-hidden min-h-0">
         <div className="hidden md:flex items-start border-r border-surface-500/70 bg-surface-800/80">
