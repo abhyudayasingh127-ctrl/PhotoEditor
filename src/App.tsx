@@ -15,7 +15,7 @@ import {
 } from './types';
 import { useHistory } from './hooks/useHistory';
 import { exportImage } from './utils/imageProcessing';
-import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, X, Image as ImageIcon } from 'lucide-react';
 
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -371,6 +371,22 @@ function App() {
             onAddShape={handleAddShape} onUpdateShape={handleUpdateShape} onDeleteShape={handleDeleteShape}
           />
         </div>
+      </div>
+
+      <div className="hidden lg:flex h-[74px] shrink-0 items-center gap-4 border-t border-[#252b30] bg-[#0e1115] px-5">
+        <div className="flex min-w-[165px] items-center gap-2 text-[11px] font-medium text-[#b7c0c5]"><span className="text-[#89949a]"><ImageIcon size={15} /></span> Recent Projects <span className="text-[#68737a]">⌄</span></div>
+        <div className="flex flex-1 items-center gap-3 overflow-hidden">
+          {[
+            { name: 'Midnight drive', style: 'linear-gradient(145deg,#1b2836,#080b10 65%,#8b1834)' },
+            { name: 'Alpine silence', style: 'linear-gradient(145deg,#a6bac1 0%,#506b7b 48%,#17252b 49%,#11181c)' },
+            { name: 'City at dusk', style: 'linear-gradient(180deg,#c88a65,#424a51 48%,#1a2025 49%,#101316)' },
+            { name: 'Soft details', style: 'radial-gradient(circle at 50% 48%,#f0e7d3 0 10%,#9c8e70 11% 17%,transparent 18%),linear-gradient(135deg,#24372a,#111914)' },
+            { name: 'Forest mist', style: 'linear-gradient(135deg,#82918c,#263c3a 45%,#111b1b)' },
+            { name: 'Architecture', style: 'linear-gradient(145deg,#7c8589,#333b40 50%,#111619 51%)' },
+          ].map((item, i) => <button key={item.name} title={item.name} onClick={handleUploadClick} className={`h-[48px] w-[78px] shrink-0 rounded-md border ${i === 0 ? 'border-emerald-400 ring-1 ring-emerald-400/40' : 'border-[#343b40]'}`} style={{ background: item.style }} />)}
+          <button onClick={handleUploadClick} title="Add image" className="flex h-[48px] w-[78px] shrink-0 items-center justify-center rounded-md border border-dashed border-[#46514f] text-[#aab5b1] hover:border-emerald-400 hover:text-emerald-300"><span className="text-2xl leading-none">+</span></button>
+        </div>
+        <div className="ml-auto flex items-center gap-3 text-[11px] text-[#a0a9ae]"><span>1 / 6</span><span className="text-[#69747a]">‹　›</span></div>
       </div>
 
       <input ref={fileInputRef} type="file" accept="image/jpeg,image/jpg,image/png,image/webp" className="hidden" onChange={handleFileChange} />
