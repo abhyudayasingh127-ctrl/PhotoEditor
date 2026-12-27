@@ -30,6 +30,7 @@ export default function TopToolbar({
   onExport,
   activeSection,
   onSectionChange,
+  onShortcutsClick,
 }: Props) {
   const sections = ['Edit', 'Filters', 'Effects'];
 
