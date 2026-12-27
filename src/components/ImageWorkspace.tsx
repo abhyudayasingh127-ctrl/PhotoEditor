@@ -36,6 +36,7 @@ export default function ImageWorkspace({
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
+  const [comparePosition, setComparePosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
@@ -55,7 +56,7 @@ export default function ImageWorkspace({
     [onDrop]
   );
 
-  const cssFilter = showOriginal ? 'none' : buildCssFilter(adjustments, filterId, filterIntensity);
+  const cssFilter = buildCssFilter(adjustments, filterId, filterIntensity);
 
   const transform = `
     scale(${zoom})
@@ -135,9 +136,12 @@ export default function ImageWorkspace({
                 src={imageSrc}
                 alt="Editing preview"
                 className="max-w-[min(90vw,900px)] max-h-[calc(100vh-160px)] object-contain block"
-                style={{ filter: cssFilter }}
+                style={{ filter: showOriginal ? 'none' : cssFilter }}
                 draggable={false}
               />
+              {showOriginal && (
+                <img src={imageSrc} alt="Edited side of comparison" className="absolute inset-0 h-full w-full object-contain pointer-events-none" style={{ filter: cssFilter, clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }} draggable={false} />
+              )}
 
               {/* Text & Shape overlays */}
               {!showOriginal && (
@@ -201,6 +205,7 @@ export default function ImageWorkspace({
 
       {imageSrc && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-surface-800/90 backdrop-blur border border-surface-500 rounded-lg px-2 py-1.5 shadow-lg">
+          {showOriginal && <div className="flex items-center gap-2 px-2"><span className="text-[10px] uppercase tracking-wider text-text-muted">Before</span><input aria-label="Before and after comparison position" type="range" min="0" max="100" value={comparePosition} onChange={(e) => setComparePosition(Number(e.target.value))} className="w-24"/><span className="text-[10px] uppercase tracking-wider text-text-muted">After</span></div>}
           <button onClick={zoomOut} className="p-1.5 rounded text-text-secondary hover:text-text-primary hover:bg-surface-600" title="Zoom out">
             <ZoomOut size={16} />
           </button>
