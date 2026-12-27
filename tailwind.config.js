@@ -8,21 +8,21 @@ export default {
     extend: {
       colors: {
         surface: {
-          900: '#101318',
-          800: '#141920',
-          700: '#171D25',
-          600: '#1C2430',
-          500: '#28313D',
+          900: '#0B0D12',
+          800: '#11141C',
+          700: '#171B25',
+          600: '#1D2230',
+          500: '#2A3040',
         },
         accent: {
-          DEFAULT: '#3478F6',
-          hover: '#2B68D9',
-          muted: '#1E3A6E',
+          DEFAULT: '#8B5CF6',
+          hover: '#7C3AED',
+          muted: '#35245F',
         },
         text: {
-          primary: '#F1F4F8',
-          secondary: '#9CA7B5',
-          muted: '#6B7585',
+          primary: '#F8FAFC',
+          secondary: '#94A3B8',
+          muted: '#64748B',
         }
       },
       fontFamily: {
