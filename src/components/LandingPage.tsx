@@ -1,197 +1,91 @@
+import { useState } from 'react';
 import {
-  Image as ImageIcon,
-  Github,
-  ArrowRight,
+  Aperture, Home, Folder, LayoutGrid, Settings, Info, Zap, Crop,
+  SlidersHorizontal, Download, ArrowRight, Play, Clock3, Crown,
+  Image as ImageIcon, Plus, Github, Activity, Sparkles, ChevronRight,
 } from 'lucide-react';
 
-interface Props {
-  onLaunch: () => void;
-}
+interface Props { onLaunch: () => void; }
 
-const FEATURES = [
-  {
-    title: 'Pro Adjustments',
-    desc: 'Brightness, contrast, curves, HSL, temperature, vignette and more — all live.',
-  },
-  {
-    title: 'Filters & Effects',
-    desc: '18 cinematic presets plus blur and film grain, applied instantly in your browser.',
-  },
-  {
-    title: 'Crop & Resize',
-    desc: 'Aspect ratio presets and precise resize with optional lock — export ready.',
-  },
-  {
-    title: 'Text & Shapes',
-    desc: 'Add text layers and shapes with full style control. Baked into every export.',
-  },
-  {
-    title: '100% Private',
-    desc: 'Everything runs on your device. Your photos never leave your computer.',
-  },
-  {
-    title: 'Mobile Ready',
-    desc: 'Responsive layout with a bottom toolbar so editing works great on phones too.',
-  },
+const PROJECTS = [
+  { name: 'Midnight drive', meta: 'JPG · Recently viewed', style: 'project-car' },
+  { name: 'Alpine silence', meta: 'Landscape · Sample', style: 'project-mountain' },
+  { name: 'City at dusk', meta: 'Urban · Sample', style: 'project-city' },
+  { name: 'Soft details', meta: 'Nature · Sample', style: 'project-flower' },
 ];
 
 export default function LandingPage({ onLaunch }: Props) {
+  const [activePage, setActivePage] = useState('Home');
+  const nav = [
+    { label: 'Home', icon: Home }, { label: 'Projects', icon: Folder },
+    { label: 'Templates', icon: LayoutGrid }, { label: 'Settings', icon: Settings },
+    { label: 'About', icon: Info },
+  ];
+
   return (
-    <div className="h-full overflow-y-auto bg-surface-900 text-text-primary">
-      {/* Nav */}
-      <header className="sticky top-0 z-20 border-b border-surface-500/80 bg-surface-900/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">
-              P
-            </div>
-            <span className="text-[15px] font-semibold tracking-tight">PhotoEdit Studio</span>
-          </div>
-          <button
-            onClick={onLaunch}
-            className="rounded-md bg-accent px-4 py-2 text-[13px] font-medium text-white transition hover:bg-accent-hover"
-          >
-            Open Editor
-          </button>
-        </div>
-      </header>
-
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(52,120,246,0.12),_transparent_55%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-24 sm:pt-24">
-          <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.15]">
-            Professional photo editing,{' '}
-            <span className="text-accent">right in your browser</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-text-secondary sm:text-base">
-            Adjust, crop, filter, add text and shapes — then export as JPEG, PNG or WebP.
-            Fast, private, and built for creators who want control without the cloud.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
-              onClick={onLaunch}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-accent-hover"
-            >
-              Start Editing
-              <ArrowRight size={18} />
+    <div className="dashboard-shell h-full overflow-y-auto bg-[#090b0e] text-white">
+      <aside className="dashboard-sidebar">
+        <div className="brand-mark"><Aperture size={25} strokeWidth={2.5} /></div>
+        <nav className="dashboard-nav">
+          {nav.map(({ label, icon: Icon }) => (
+            <button key={label} onClick={() => setActivePage(label)}
+              className={`dashboard-nav-item ${activePage === label ? 'active' : ''}`}>
+              <Icon size={18} /><span>{label}</span>
             </button>
-            <a
-              href="https://github.com/abhyudayasingh127-ctrl/PhotoEditor"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-surface-500 px-5 py-3 text-[14px] font-medium text-text-secondary transition hover:border-surface-400 hover:text-text-primary"
-            >
-              <Github size={18} />
-              View on GitHub
-            </a>
-          </div>
+          ))}
+        </nav>
+        <div className="system-status"><span className="status-dot" /> <span>All Systems Online</span><Activity size={16} /></div>
+      </aside>
+
+      <main className="dashboard-main">
+        <header className="dashboard-topbar">
+          <div className="flex items-center gap-2"><Aperture className="text-emerald-400" size={25}/><span className="font-semibold tracking-tight">PhotoEdit <span className="text-emerald-400">Studio</span></span></div>
+          <div className="flex items-center gap-2"><button className="icon-action" aria-label="Settings" onClick={() => setActivePage('Settings')}><Settings size={19}/></button><button className="primary-button" onClick={onLaunch}><Play size={15} fill="currentColor"/> Open Editor</button></div>
+        </header>
+
+        <div className="dashboard-content">
+          <section className="welcome-hero">
+            <div className="hero-copy">
+              <p className="eyebrow">WELCOME TO PHOTOEDIT STUDIO</p>
+              <h1>Edit. Enhance. <span>Create.</span></h1>
+              <p className="hero-description">A powerful, modern photo editor for creators,<br className="hidden sm:block"/> designed with simplicity in mind.</p>
+              <div className="hero-actions"><button className="primary-button large" onClick={onLaunch}><Play size={16} fill="currentColor"/> Open Editor</button><button className="secondary-button" onClick={() => setActivePage('Projects')}>View Projects <ArrowRight size={16}/></button></div>
+            </div>
+            <div className="hero-landscape" aria-hidden="true">
+              <svg viewBox="0 0 760 420" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#101a25"/><stop offset="1" stopColor="#26343b"/></linearGradient><linearGradient id="peak" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#65747b"/><stop offset=".5" stopColor="#202c32"/><stop offset="1" stopColor="#090d10"/></linearGradient></defs>
+                <rect width="760" height="420" fill="url(#sky)"/><circle cx="560" cy="80" r="35" fill="#dce1dc" opacity=".48"/><path d="M0 310 160 185 245 258 390 95 530 260 630 165 760 295V420H0Z" fill="#1a282d"/><path d="m180 420 210-325 90 128 50-52 230 249Z" fill="url(#peak)"/><path d="m390 95 45 70-47-20-40 45Z" fill="#aeb8b6" opacity=".5"/><path d="M0 355 155 290 280 355 390 260 520 360 670 285 760 345V420H0Z" fill="#0b1114"/><path d="M0 390 220 350 340 390 500 330 760 390V420H0Z" fill="#070a0c"/>
+              </svg>
+              <div className="hero-image-shade"/>
+            </div>
+          </section>
+
+          <section className="dashboard-widgets">
+            <div className="quick-panel">
+              <div className="panel-heading"><h2><Zap size={17} className="text-emerald-400" fill="currentColor"/> Quick Actions</h2></div>
+              <div className="quick-actions">
+                <button onClick={onLaunch}><Crop size={21}/><span>Crop<br/>Image</span></button>
+                <button onClick={onLaunch}><Sparkles size={21}/><span>Apply<br/>Filters</span></button>
+                <button onClick={onLaunch}><SlidersHorizontal size={21}/><span>Adjust<br/>Colors</span></button>
+                <button onClick={onLaunch}><Download size={21}/><span>Export<br/>Image</span></button>
+              </div>
+              <div className="recent-heading"><h3><Clock3 size={16}/> Recent Projects</h3><button onClick={() => setActivePage('Projects')}>View All <ArrowRight size={14}/></button></div>
+              <div className="mini-projects">{PROJECTS.slice(0,4).map(p => <button key={p.name} title={p.name} onClick={onLaunch} className={`project-thumb ${p.style}`}/>)}</div>
+            </div>
+            <div className="pro-panel">
+              <div className="pro-art"><Crown size={39} strokeWidth={1.3}/></div>
+              <h2>Pro Features</h2><p>Unlock advanced tools and premium filters.</p>
+              <button onClick={() => setActivePage('About')}>Explore <ArrowRight size={15}/></button>
+            </div>
+          </section>
+
+          <section className="project-library">
+            <div className="library-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h2>{activePage === 'Home' ? 'Recent Projects' : activePage}</h2></div><button onClick={onLaunch} className="new-project"><Plus size={16}/> New Project</button></div>
+            <div className="project-grid">{PROJECTS.map(p => <button key={p.name} onClick={onLaunch} className="library-project"><div className={`library-project-image ${p.style}`}><span><ImageIcon size={18}/></span></div><div><strong>{p.name}</strong><small>{p.meta}</small></div></button>)}</div>
+          </section>
+          <footer className="dashboard-footer"><span>© {new Date().getFullYear()} PhotoEdit Studio</span><a href="https://github.com/abhyudayasingh127-ctrl/PhotoEditor" target="_blank" rel="noreferrer"><Github size={14}/> Open source</a><span>Made for creators <span className="text-emerald-400">●</span></span></footer>
         </div>
-      </section>
-
-      {/* Features — simple list, no cards */}
-      <section className="border-t border-surface-500/60">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">What it does</h2>
-          <p className="mt-2 max-w-lg text-[14px] text-text-secondary">
-            The tools you actually use when editing a photo — nothing extra.
-          </p>
-
-          <ul className="mt-10 divide-y divide-surface-500/70">
-            {FEATURES.map((f) => (
-              <li key={f.title} className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-8">
-                <span className="w-40 shrink-0 text-[14px] font-medium text-text-primary">{f.title}</span>
-                <span className="text-[14px] leading-relaxed text-text-secondary">{f.desc}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="border-t border-surface-500/60 bg-surface-800/30">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">How it works</h2>
-          <ol className="mt-8 space-y-6">
-            {[
-              { step: '01', title: 'Open an image', desc: 'Drop a JPEG, PNG or WebP, or pick one from your device.' },
-              { step: '02', title: 'Edit', desc: 'Adjustments, filters, crop, text and shapes — all in real time.' },
-              { step: '03', title: 'Export', desc: 'Download the result. Nothing is uploaded or stored on a server.' },
-            ].map((s) => (
-              <li key={s.step} className="flex gap-4 sm:gap-6">
-                <span className="w-8 shrink-0 text-[13px] font-medium tabular-nums text-accent">{s.step}</span>
-                <div>
-                  <div className="text-[15px] font-medium">{s.title}</div>
-                  <p className="mt-0.5 text-[14px] text-text-secondary">{s.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Creators */}
-      <section className="border-t border-surface-500/60">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Created by</h2>
-          <p className="mt-2 text-[14px] text-text-secondary">
-            Built by two people who wanted a simple, private editor in the browser.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:gap-12">
-            <a
-              href="https://github.com/DrPhrma"
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-3 text-left"
-            >
-              <span className="text-[15px] font-medium group-hover:text-accent">DrPhrma</span>
-              <span className="text-[13px] text-text-muted">GitHub ↗</span>
-            </a>
-            <a
-              href="https://github.com/abhyudayasingh127-ctrl"
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-3 text-left"
-            >
-              <span className="text-[15px] font-medium group-hover:text-accent">abhyudayasingh127-ctrl</span>
-              <span className="text-[13px] text-text-muted">GitHub ↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="border-t border-surface-500/60 bg-surface-800/30">
-        <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Ready to edit?</h2>
-          <p className="mx-auto mt-2 max-w-md text-[14px] text-text-secondary">
-            Open the editor and drop an image. No account needed.
-          </p>
-          <button
-            onClick={onLaunch}
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-accent-hover"
-          >
-            Launch PhotoEdit Studio
-            <ArrowRight size={18} />
-          </button>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-surface-500/60 py-6 text-center text-[12px] text-text-muted">
-        <p>
-          © {new Date().getFullYear()} PhotoEdit Studio · Built by{' '}
-          <a href="https://github.com/DrPhrma" target="_blank" rel="noreferrer" className="text-text-secondary hover:text-accent">
-            DrPhrma
-          </a>
-          {' '}&{' '}
-          <a href="https://github.com/abhyudayasingh127-ctrl" target="_blank" rel="noreferrer" className="text-text-secondary hover:text-accent">
-            abhyudayasingh127-ctrl
-          </a>
-        </p>
-        <p className="mt-1">Open source · MIT License</p>
-      </footer>
+      </main>
     </div>
   );
 }
