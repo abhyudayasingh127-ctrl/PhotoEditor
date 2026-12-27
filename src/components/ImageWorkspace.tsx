@@ -140,7 +140,7 @@ export default function ImageWorkspace({
                 draggable={false}
               />
               {showOriginal && (
-                <img src={imageSrc} alt="Edited side of comparison" className="absolute inset-0 h-full w-full object-contain pointer-events-none" style={{ filter: cssFilter, clipPath: `inset(0 ${100 - comparePosition}% 0 0)` }} draggable={false} />
+                <img src={imageSrc} alt="Edited side of comparison" className="absolute inset-0 h-full w-full object-contain pointer-events-none" style={{ filter: cssFilter, clipPath: `inset(0 0 0 ${comparePosition}%)` }} draggable={false} />
               )}
 
               {/* Text & Shape overlays */}
