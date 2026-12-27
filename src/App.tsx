@@ -15,6 +15,7 @@ import {
 } from './types';
 import { useHistory } from './hooks/useHistory';
 import { exportImage } from './utils/imageProcessing';
+import { PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
 
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -30,6 +31,9 @@ function App() {
   const [showOriginal, setShowOriginal] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   const [resizeWidth, setResizeWidth] = useState(0);
   const [resizeHeight, setResizeHeight] = useState(0);
@@ -280,7 +284,11 @@ function App() {
       else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) { e.preventDefault(); redo(); }
       else if ((e.ctrlKey || e.metaKey) && e.key === 'o') { e.preventDefault(); handleUploadClick(); }
       else if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (imageSrc) setExportOpen(true); }
-      else if (e.key === 'Escape') { setExportOpen(false); setShowOriginal(false); }
+      else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'v') setActiveTool('adjust');
+      else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'c') setActiveTool('crop');
+      else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 't') setActiveTool('text');
+      else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') setShortcutsOpen(true);
+      else if (e.key === 'Escape') { setExportOpen(false); setShowOriginal(false); setShortcutsOpen(false); }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -293,7 +301,12 @@ function App() {
         activeSection={activeSection} onSectionChange={handleSectionChange} />
 
       <div className="flex-1 flex overflow-hidden min-h-0">
-        <ToolSidebar activeTool={activeTool} onToolChange={handleToolChange} onUploadClick={handleUploadClick} hasImage={!!imageSrc} />
+        <div className="hidden md:flex items-start border-r border-surface-500/70 bg-surface-800/80">
+          <button onClick={() => setLeftCollapsed((v) => !v)} title={leftCollapsed ? 'Expand tools' : 'Collapse tools'} className="m-2 rounded-lg p-2 text-text-secondary hover:bg-surface-600 hover:text-white transition-colors">
+            {leftCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+          </button>
+        </div>
+        {!leftCollapsed && <ToolSidebar activeTool={activeTool} onToolChange={handleToolChange} onUploadClick={handleUploadClick} hasImage={!!imageSrc} />}
 
         <ImageWorkspace
           imageSrc={imageSrc}
@@ -311,7 +324,12 @@ function App() {
         />
 
         {/* Right panel – on mobile becomes a bottom sheet style (full width, limited height) */}
-        <div className="hidden md:contents">
+        <div className="hidden md:flex items-start border-l border-surface-500/70 bg-surface-800/80">
+          <button onClick={() => setRightCollapsed((v) => !v)} title={rightCollapsed ? 'Expand properties' : 'Collapse properties'} className="m-2 rounded-lg p-2 text-text-secondary hover:bg-surface-600 hover:text-white transition-colors">
+            {rightCollapsed ? <PanelRightOpen size={17} /> : <PanelRightClose size={17} />}
+          </button>
+        </div>
+        {!rightCollapsed && <div className="hidden md:contents">
           <RightPanel
             activeTab={rightTab} onTabChange={setRightTab}
             adjustments={adjustments} filterId={filterId} filterIntensity={filterIntensity}
@@ -330,7 +348,7 @@ function App() {
             onAddText={handleAddText} onUpdateText={handleUpdateText} onDeleteText={handleDeleteText}
             onAddShape={handleAddShape} onUpdateShape={handleUpdateShape} onDeleteShape={handleDeleteShape}
           />
-        </div>
+        </div>}
 
         {/* Mobile right panel – full width overlay from bottom when needed */}
         <div className="md:hidden fixed left-0 right-0 bottom-16 z-30 max-h-[50vh] overflow-hidden rounded-t-xl border-t border-surface-500 shadow-2xl">
@@ -359,6 +377,16 @@ function App() {
 
       <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} filename={filename}
         width={naturalSize.w} height={naturalSize.h} onExport={handleExport} />
+
+      {shortcutsOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) setShortcutsOpen(false); }}>
+          <section className="w-full max-w-md rounded-2xl border border-surface-500 bg-surface-800 p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Quick reference</p><h2 className="mt-1 text-lg font-semibold">Keyboard shortcuts</h2></div>
+              <button onClick={() => setShortcutsOpen(false)} aria-label="Close shortcuts" className="rounded-lg p-2 text-text-secondary hover:bg-surface-600"><X size={18}/></button></div>
+            <div className="space-y-2 text-sm">{[['Undo','Ctrl / Cmd + Z'],['Redo','Ctrl / Cmd + Shift + Z'],['Open image','Ctrl / Cmd + O'],['Export','Ctrl / Cmd + S'],['Adjust tool','V'],['Crop tool','C'],['Text tool','T'],['Show shortcuts','?'],['Close dialog / compare','Esc']].map(([label,key]) => <div key={label} className="flex items-center justify-between border-b border-surface-500/60 py-2"><span className="text-text-secondary">{label}</span><kbd className="rounded-md border border-surface-500 bg-surface-700 px-2 py-1 text-xs text-text-primary">{key}</kbd></div>)}</div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
