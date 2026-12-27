@@ -17,6 +17,7 @@ interface Props {
   onExport: () => void;
   activeSection: string;
   onSectionChange: (s: string) => void;
+  onShortcutsClick: () => void;
 }
 
 export default function TopToolbar({
@@ -97,7 +98,8 @@ export default function TopToolbar({
         </button>
 
         <button
-          title="Keyboard shortcuts"
+          title="Keyboard shortcuts (?)"
+          onClick={onShortcutsClick}
           className="p-2 rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-600 transition-colors hidden md:flex"
         >
           <Keyboard size={17} />
